@@ -343,11 +343,13 @@ def concurrent_saves_of_one_document(ctx: Context) -> None:
 
             def save(index: int) -> None:
                 if index == 0:
-                    with doc.get_catalog() as catalog, catalog.get_pages() as pages:
-                        for _ in range(20):
-                            with PageObject.create_from_document(doc) as page:
-                                pages.append(page)
-                    stop.set()
+                    try:
+                        with doc.get_catalog() as catalog, catalog.get_pages() as pages:
+                            for _ in range(20):
+                                with PageObject.create_from_document(doc) as page:
+                                    pages.append(page)
+                    finally:
+                        stop.set()  # a failure here must not leave the savers spinning
                     return
                 while not stop.is_set():
                     saved = doc.save_bytes()
@@ -485,20 +487,24 @@ def close_file_during_failing_calls(ctx: Context) -> None:
 
 @scenario(rounds=5)
 def logging_reconfigured_under_load(ctx: Context) -> None:
-    """Switch the native log sink and severity while other threads produce logs."""
+    """Change the native log severity and pattern while other threads produce
+    logs into a rotating file. (The file sink is set once: the library refuses
+    a second Logging_SetRotatingFileLogger in a process.)"""
     path = ctx.pdf(200)
-    log = ctx.path("native.log")
+    Logging.set_rotating_file(str(ctx.path("native.log")), 64 * 1024, 2)
     try:
         for _ in range(ctx.rounds):
             stop = threading.Event()
 
             def work(index: int) -> None:
                 if index == 0:
-                    for n in range(50):
-                        Logging.set_rotating_file(str(log), 64 * 1024, 2)
-                        Logging.set_severity(LoggingSeverity.DEBUG if n % 2 else LoggingSeverity.ERROR)
-                        Logging.set_pattern("%v" if n % 2 else "[%l] %v")
-                    stop.set()
+                    try:
+                        for n in range(200):
+                            debug = n % 2 == 1
+                            Logging.set_severity(LoggingSeverity.DEBUG if debug else LoggingSeverity.ERROR)
+                            Logging.set_pattern("%v" if debug else "[%l] %v")
+                    finally:
+                        stop.set()
                     return
                 while not stop.is_set():
                     with Document.open(path) as doc, doc.get_catalog() as catalog:
@@ -508,4 +514,5 @@ def logging_reconfigured_under_load(ctx: Context) -> None:
             run_threads(worker_count(), work)
     finally:
         Logging.set_severity(LoggingSeverity.ERROR)
+        Logging.shutdown()  # closes the log file, so the scratch directory can go
 
