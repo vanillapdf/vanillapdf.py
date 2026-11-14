@@ -94,7 +94,8 @@ def main() -> int:
         try:
             # The child dumps stacks at --timeout; this is the backstop.
             result = subprocess.run(command, capture_output=True, text=True,
-                                    timeout=args.timeout + 60, env={**os.environ, "PYTHONUNBUFFERED": "1"})
+                                    timeout=args.timeout + 60,
+                                    env={**os.environ, "PYTHONUNBUFFERED": "1"})
             code, output = result.returncode, result.stdout + result.stderr
         except subprocess.TimeoutExpired as exc:
             code, output = None, f"{exc.stdout or ''}{exc.stderr or ''}"

@@ -9,7 +9,7 @@ from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeVarTuple
 
 from vanillapdf import Document, PageObject, Rectangle
 
@@ -119,7 +119,8 @@ def close_during_use(
                     use_fn(obj)
                     calls += 1
                 except allowed as exc:
-                    record(f"stopped by {type(exc).__name__} after {'some' if calls else 'no'} calls")
+                    progress = "some" if calls else "no"
+                    record(f"stopped by {type(exc).__name__} after {progress} calls")
                     return
                 except BaseException as exc:  # noqa: BLE001 - every surprise is a finding
                     with lock:
@@ -139,16 +140,19 @@ def close_during_use(
         raise ScenarioFailure(f"{len(unexpected)} unexpected exception(s); first: {unexpected[0]}")
 
 
-def run_threads(count: int, target: Callable[[int], None]) -> None:
-    """Run `target(index)` on `count` threads released together; re-raise the
-    first exception any of them hit."""
+Ts = TypeVarTuple("Ts")
+
+
+def run_threads(count: int, target: Callable[[int, *Ts], None], *args: *Ts) -> None:
+    """Run `target(index, *args)` on `count` threads released together;
+    re-raise the first exception any of them hit."""
     ready = threading.Barrier(count)
     errors: list[BaseException] = []
 
     def run(index: int) -> None:
         ready.wait()
         try:
-            target(index)
+            target(index, *args)
         except BaseException as exc:  # noqa: BLE001
             errors.append(exc)
 
@@ -158,7 +162,8 @@ def run_threads(count: int, target: Callable[[int], None]) -> None:
     for thread in threads:
         thread.join()
     if errors:
-        raise ScenarioFailure(f"{len(errors)} thread(s) failed; first: {errors[0]!r}") from errors[0]
+        first = errors[0]
+        raise ScenarioFailure(f"{len(errors)} thread(s) failed; first: {first!r}") from first
 
 
 def worker_count() -> int:
