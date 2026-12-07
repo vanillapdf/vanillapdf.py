@@ -16,7 +16,7 @@ PyObject* interactive_form_capsule_from_handle(InteractiveFormHandle* handle) {
 }
 
 PyObject* interactive_form_get_fields(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -39,7 +39,7 @@ PyObject* interactive_form_get_fields(PyObject* self, PyObject* args) {
 }
 
 PyObject* interactive_form_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

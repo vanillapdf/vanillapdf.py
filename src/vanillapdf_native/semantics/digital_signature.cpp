@@ -15,7 +15,7 @@ PyObject* digital_signature_capsule_from_handle(DigitalSignatureHandle* handle) 
 }
 
 PyObject* digital_signature_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

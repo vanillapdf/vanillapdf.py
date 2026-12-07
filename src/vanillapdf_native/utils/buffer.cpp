@@ -27,8 +27,8 @@ PyObject* buffer_create(PyObject* self, PyObject* args) {
 }
 
 PyObject* buffer_create_from_data(PyObject* self, PyObject* args) {
-    const char* data;
-    Py_ssize_t size;
+    const char* data = nullptr;
+    Py_ssize_t size = 0;
     if (!PyArg_ParseTuple(args, "y#", &data, &size)) {
         return nullptr;
     }
@@ -50,9 +50,9 @@ PyObject* buffer_create_from_data(PyObject* self, PyObject* args) {
 }
 
 PyObject* buffer_set_data(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    const char* data;
-    Py_ssize_t size;
+    PyObject* capsule = nullptr;
+    const char* data = nullptr;
+    Py_ssize_t size = 0;
     if (!PyArg_ParseTuple(args, "Oy#", &capsule, &data, &size)) {
         return nullptr;
     }
@@ -78,7 +78,7 @@ PyObject* buffer_set_data(PyObject* self, PyObject* args) {
 }
 
 PyObject* buffer_get_data(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -106,7 +106,7 @@ PyObject* buffer_get_data(PyObject* self, PyObject* args) {
 }
 
 PyObject* buffer_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

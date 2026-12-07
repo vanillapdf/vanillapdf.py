@@ -11,7 +11,7 @@
 #include "common.h"
 
 PyObject* integer_object_create(PyObject* self, PyObject* args) {
-    long long value;
+    long long value = 0;
     if (!PyArg_ParseTuple(args, "L", &value)) {
         return nullptr;
     }
@@ -37,7 +37,7 @@ PyObject* integer_object_create(PyObject* self, PyObject* args) {
 }
 
 PyObject* integer_object_get_value(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -61,8 +61,8 @@ PyObject* integer_object_get_value(PyObject* self, PyObject* args) {
 }
 
 PyObject* integer_object_set_value(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    long long value;
+    PyObject* capsule = nullptr;
+    long long value = 0;
     if (!PyArg_ParseTuple(args, "OL", &capsule, &value)) {
         return nullptr;
     }

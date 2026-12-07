@@ -13,7 +13,7 @@
 #include "common.h"
 
 PyObject* name_object_create_from_decoded_string(PyObject* self, PyObject* args) {
-    const char* value;
+    const char* value = nullptr;
     if (!PyArg_ParseTuple(args, "s", &value)) {
         return nullptr;
     }
@@ -39,7 +39,7 @@ PyObject* name_object_create_from_decoded_string(PyObject* self, PyObject* args)
 }
 
 PyObject* name_object_get_value(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

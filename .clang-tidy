@@ -1,0 +1,8 @@
+# clang-tidy for the native extension (src/vanillapdf_native). Only the checks
+# that encode a docs/STYLE.md rule are enabled, and every finding is an error.
+# CI runs it in .github/workflows/clang-tidy.yml.
+Checks: >
+  -*,
+  cppcoreguidelines-init-variables
+WarningsAsErrors: "*"
+HeaderFilterRegex: "src/vanillapdf_native/.*"

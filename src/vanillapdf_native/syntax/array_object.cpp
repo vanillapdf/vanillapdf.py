@@ -32,7 +32,7 @@ PyObject* array_object_create(PyObject* self, PyObject* args) {
 }
 
 PyObject* array_object_get_size(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -56,8 +56,8 @@ PyObject* array_object_get_size(PyObject* self, PyObject* args) {
 }
 
 PyObject* array_object_get_value(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    Py_ssize_t index;
+    PyObject* capsule = nullptr;
+    Py_ssize_t index = 0;
     if (!PyArg_ParseTuple(args, "On", &capsule, &index)) {
         return nullptr;
     }
@@ -86,9 +86,9 @@ PyObject* array_object_get_value(PyObject* self, PyObject* args) {
 }
 
 PyObject* array_object_set_value(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    Py_ssize_t index;
-    PyObject* value_capsule;
+    PyObject* capsule = nullptr;
+    Py_ssize_t index = 0;
+    PyObject* value_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OnO", &capsule, &index, &value_capsule)) {
         return nullptr;
     }
@@ -121,8 +121,8 @@ PyObject* array_object_set_value(PyObject* self, PyObject* args) {
 }
 
 PyObject* array_object_append(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* value_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* value_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &value_capsule)) {
         return nullptr;
     }
@@ -150,9 +150,9 @@ PyObject* array_object_append(PyObject* self, PyObject* args) {
 }
 
 PyObject* array_object_insert(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    Py_ssize_t index;
-    PyObject* value_capsule;
+    PyObject* capsule = nullptr;
+    Py_ssize_t index = 0;
+    PyObject* value_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OnO", &capsule, &index, &value_capsule)) {
         return nullptr;
     }
@@ -185,8 +185,8 @@ PyObject* array_object_insert(PyObject* self, PyObject* args) {
 }
 
 PyObject* array_object_remove(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    Py_ssize_t index;
+    PyObject* capsule = nullptr;
+    Py_ssize_t index = 0;
     if (!PyArg_ParseTuple(args, "On", &capsule, &index)) {
         return nullptr;
     }
@@ -214,7 +214,7 @@ PyObject* array_object_remove(PyObject* self, PyObject* args) {
 }
 
 PyObject* array_object_clear(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

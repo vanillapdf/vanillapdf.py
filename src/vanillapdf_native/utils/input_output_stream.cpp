@@ -25,8 +25,8 @@ PyObject* input_output_stream_create_from_memory(PyObject* self, PyObject* args)
 }
 
 PyObject* input_output_stream_read_buffer(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    long long length;
+    PyObject* capsule = nullptr;
+    long long length = 0;
     if (!PyArg_ParseTuple(args, "OL", &capsule, &length)) {
         return nullptr;
     }
@@ -54,7 +54,7 @@ PyObject* input_output_stream_read_buffer(PyObject* self, PyObject* args) {
 }
 
 PyObject* input_output_stream_get_input_position(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -77,8 +77,8 @@ PyObject* input_output_stream_get_input_position(PyObject* self, PyObject* args)
 }
 
 PyObject* input_output_stream_set_input_position(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    long long position;
+    PyObject* capsule = nullptr;
+    long long position = 0;
     if (!PyArg_ParseTuple(args, "OL", &capsule, &position)) {
         return nullptr;
     }
@@ -105,7 +105,7 @@ PyObject* input_output_stream_set_input_position(PyObject* self, PyObject* args)
 }
 
 PyObject* input_output_stream_get_output_position(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -128,8 +128,8 @@ PyObject* input_output_stream_get_output_position(PyObject* self, PyObject* args
 }
 
 PyObject* input_output_stream_write_buffer(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* buffer_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* buffer_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &buffer_capsule)) {
         return nullptr;
     }
@@ -156,7 +156,7 @@ PyObject* input_output_stream_write_buffer(PyObject* self, PyObject* args) {
 }
 
 PyObject* input_output_stream_flush(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -178,7 +178,7 @@ PyObject* input_output_stream_flush(PyObject* self, PyObject* args) {
 }
 
 PyObject* input_output_stream_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

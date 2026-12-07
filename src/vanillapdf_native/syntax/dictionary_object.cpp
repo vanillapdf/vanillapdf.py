@@ -35,7 +35,7 @@ PyObject* dictionary_object_create(PyObject* self, PyObject* args) {
 }
 
 PyObject* dictionary_object_get_size(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -86,8 +86,8 @@ static int extract_dictionary_and_key(PyObject* dict_capsule,
 }
 
 PyObject* dictionary_object_find(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* key_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* key_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &key_capsule)) {
         return nullptr;
     }
@@ -112,8 +112,8 @@ PyObject* dictionary_object_find(PyObject* self, PyObject* args) {
 }
 
 PyObject* dictionary_object_try_find(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* key_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* key_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &key_capsule)) {
         return nullptr;
     }
@@ -143,8 +143,8 @@ PyObject* dictionary_object_try_find(PyObject* self, PyObject* args) {
 }
 
 PyObject* dictionary_object_contains(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* key_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* key_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &key_capsule)) {
         return nullptr;
     }
@@ -172,8 +172,8 @@ PyObject* dictionary_object_contains(PyObject* self, PyObject* args) {
 }
 
 PyObject* dictionary_object_remove(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* key_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* key_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &key_capsule)) {
         return nullptr;
     }
@@ -201,10 +201,10 @@ PyObject* dictionary_object_remove(PyObject* self, PyObject* args) {
 }
 
 PyObject* dictionary_object_insert(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* key_capsule;
-    PyObject* value_capsule;
-    int overwrite;
+    PyObject* capsule = nullptr;
+    PyObject* key_capsule = nullptr;
+    PyObject* value_capsule = nullptr;
+    int overwrite = 0;
     if (!PyArg_ParseTuple(args, "OOOp", &capsule, &key_capsule, &value_capsule, &overwrite)) {
         return nullptr;
     }
@@ -234,7 +234,7 @@ PyObject* dictionary_object_insert(PyObject* self, PyObject* args) {
 }
 
 PyObject* dictionary_object_clear(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -257,7 +257,7 @@ PyObject* dictionary_object_clear(PyObject* self, PyObject* args) {
 }
 
 PyObject* dictionary_object_get_iterator(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -283,7 +283,7 @@ PyObject* dictionary_object_get_iterator(PyObject* self, PyObject* args) {
 /* ---- Iterator ----------------------------------------------------------- */
 
 PyObject* dictionary_iterator_get_key(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -315,7 +315,7 @@ PyObject* dictionary_iterator_get_key(PyObject* self, PyObject* args) {
 }
 
 PyObject* dictionary_iterator_get_value(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -338,7 +338,7 @@ PyObject* dictionary_iterator_get_value(PyObject* self, PyObject* args) {
 }
 
 PyObject* dictionary_iterator_is_valid(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -364,7 +364,7 @@ PyObject* dictionary_iterator_is_valid(PyObject* self, PyObject* args) {
 }
 
 PyObject* dictionary_iterator_next(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -386,7 +386,7 @@ PyObject* dictionary_iterator_next(PyObject* self, PyObject* args) {
 }
 
 PyObject* dictionary_iterator_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

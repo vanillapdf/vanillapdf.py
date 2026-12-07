@@ -21,7 +21,7 @@ PyObject* errors_get_last_error(PyObject* self, PyObject* args) {
 }
 
 PyObject* errors_get_printable_error_text(PyObject* self, PyObject* args) {
-    long long code_value;
+    long long code_value = 0;
     if (!PyArg_ParseTuple(args, "L", &code_value)) {
         return nullptr;
     }

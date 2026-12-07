@@ -23,7 +23,7 @@ static PyObject* get_string_property(
         PyObject* args,
         error_type (CALLING_CONVENTION *getter)(DocumentInfoHandle*, StringObjectHandle**),
         const char* operation) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -81,7 +81,7 @@ PyObject* document_info_get_producer(PyObject* self, PyObject* args) {
 }
 
 PyObject* document_info_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

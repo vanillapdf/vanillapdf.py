@@ -9,8 +9,8 @@
 #include "common.h"
 
 PyObject* text_string_encoding_detect(PyObject* self, PyObject* args) {
-    const char* data;
-    Py_ssize_t size;
+    const char* data = nullptr;
+    Py_ssize_t size = 0;
     if (!PyArg_ParseTuple(args, "y#", &data, &size)) {
         return nullptr;
     }
@@ -32,7 +32,7 @@ PyObject* text_string_encoding_detect(PyObject* self, PyObject* args) {
 }
 
 PyObject* text_string_encoding_pdf_doc_encoding_byte_to_unicode(PyObject* self, PyObject* args) {
-    int value;
+    int value = 0;
     if (!PyArg_ParseTuple(args, "i", &value)) {
         return nullptr;
     }

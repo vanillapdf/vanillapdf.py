@@ -17,8 +17,8 @@
 static const char* const FILE_CAPSULE = "VanillaPDF.File";
 
 PyObject* file_open(PyObject* self, PyObject* args) {
-    const char* filename;
-    int strategy;
+    const char* filename = nullptr;
+    int strategy = 0;
     if (!PyArg_ParseTuple(args, "si", &filename, &strategy)) {
         return nullptr;
     }
@@ -36,8 +36,8 @@ PyObject* file_open(PyObject* self, PyObject* args) {
 }
 
 PyObject* file_create(PyObject* self, PyObject* args) {
-    const char* filename;
-    int strategy;
+    const char* filename = nullptr;
+    int strategy = 0;
     if (!PyArg_ParseTuple(args, "si", &filename, &strategy)) {
         return nullptr;
     }
@@ -55,8 +55,8 @@ PyObject* file_create(PyObject* self, PyObject* args) {
 }
 
 PyObject* file_open_stream(PyObject* self, PyObject* args) {
-    PyObject* stream_capsule;
-    const char* name;
+    PyObject* stream_capsule = nullptr;
+    const char* name = nullptr;
     if (!PyArg_ParseTuple(args, "Os", &stream_capsule, &name)) {
         return nullptr;
     }
@@ -79,8 +79,8 @@ PyObject* file_open_stream(PyObject* self, PyObject* args) {
 }
 
 PyObject* file_create_stream(PyObject* self, PyObject* args) {
-    PyObject* stream_capsule;
-    const char* name;
+    PyObject* stream_capsule = nullptr;
+    const char* name = nullptr;
     if (!PyArg_ParseTuple(args, "Os", &stream_capsule, &name)) {
         return nullptr;
     }
@@ -103,7 +103,7 @@ PyObject* file_create_stream(PyObject* self, PyObject* args) {
 }
 
 PyObject* file_initialize(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -124,7 +124,7 @@ PyObject* file_initialize(PyObject* self, PyObject* args) {
 }
 
 PyObject* file_get_version(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -134,7 +134,7 @@ PyObject* file_get_version(PyObject* self, PyObject* args) {
         return nullptr;
     }
 
-    PDFVersion version;
+    PDFVersion version = {};
     error_type err = without_gil([handle = handle.get(), &version] {
         return File_GetVersion(handle, &version);
     });
@@ -146,7 +146,7 @@ PyObject* file_get_version(PyObject* self, PyObject* args) {
 }
 
 PyObject* file_get_filename(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -168,7 +168,7 @@ PyObject* file_get_filename(PyObject* self, PyObject* args) {
 }
 
 PyObject* file_is_encrypted(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -193,8 +193,8 @@ PyObject* file_is_encrypted(PyObject* self, PyObject* args) {
 }
 
 PyObject* file_set_encryption_password(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    const char* password;
+    PyObject* capsule = nullptr;
+    const char* password = nullptr;
     if (!PyArg_ParseTuple(args, "Os", &capsule, &password)) {
         return nullptr;
     }
@@ -215,9 +215,9 @@ PyObject* file_set_encryption_password(PyObject* self, PyObject* args) {
 }
 
 PyObject* file_get_indirect_object(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    long long object_value;
-    int generation_value;
+    PyObject* capsule = nullptr;
+    long long object_value = 0;
+    int generation_value = 0;
     if (!PyArg_ParseTuple(args, "OLi", &capsule, &object_value, &generation_value)) {
         return nullptr;
     }
@@ -251,7 +251,7 @@ PyObject* file_get_indirect_object(PyObject* self, PyObject* args) {
 }
 
 PyObject* file_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

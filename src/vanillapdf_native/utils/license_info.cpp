@@ -10,7 +10,7 @@
 #include "common.h"
 
 PyObject* license_info_set_license_file(PyObject* self, PyObject* args) {
-    const char* filename;
+    const char* filename = nullptr;
     if (!PyArg_ParseTuple(args, "s", &filename)) {
         return nullptr;
     }
@@ -26,7 +26,7 @@ PyObject* license_info_set_license_file(PyObject* self, PyObject* args) {
 }
 
 PyObject* license_info_set_license_buffer(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

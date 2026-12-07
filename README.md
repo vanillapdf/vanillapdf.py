@@ -3,6 +3,7 @@
 [![PyPI](https://img.shields.io/pypi/v/vanillapdf)](https://pypi.org/project/vanillapdf/)
 [![Python](https://img.shields.io/pypi/pyversions/vanillapdf)](https://pypi.org/project/vanillapdf/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/vanillapdf/vanillapdf.py/badge)](https://scorecard.dev/viewer/?uri=github.com/vanillapdf/vanillapdf.py)
 
 Python bindings for [Vanilla.PDF](https://github.com/vanillapdf/vanillapdf), a high-performance C++17 library for PDF document processing.
 

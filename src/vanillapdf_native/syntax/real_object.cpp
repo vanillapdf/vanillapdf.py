@@ -11,8 +11,8 @@
 #include "common.h"
 
 PyObject* real_object_create(PyObject* self, PyObject* args) {
-    double value;
-    int precision;
+    double value = 0.0;
+    int precision = 0;
     if (!PyArg_ParseTuple(args, "di", &value, &precision)) {
         return nullptr;
     }
@@ -38,7 +38,7 @@ PyObject* real_object_create(PyObject* self, PyObject* args) {
 }
 
 PyObject* real_object_get_value(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -62,8 +62,8 @@ PyObject* real_object_get_value(PyObject* self, PyObject* args) {
 }
 
 PyObject* real_object_set_value(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    double value;
+    PyObject* capsule = nullptr;
+    double value = 0.0;
     if (!PyArg_ParseTuple(args, "Od", &capsule, &value)) {
         return nullptr;
     }
