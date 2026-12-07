@@ -5,7 +5,12 @@ name: Sanitizers
 # regression in the C extension is caught before merge), weekly for ongoing
 # verification, and on manual dispatch. Python-only PRs skip it.
 #
-# ASan + UBSan only. ThreadSanitizer is deliberately not run: stock CPython is not
+# ASan + UBSan, plus Valgrind memcheck for reads of uninitialized memory (which
+# ASan does not detect). MemorySanitizer would, but it needs the whole process
+# instrumented -- CPython, libc++ and every vcpkg dependency -- the same cost as
+# TSan below. Memcheck runs the normal build under stock CPython instead.
+#
+# ThreadSanitizer is deliberately not run: stock CPython is not
 # built with -fsanitize=thread, so TSan cannot see the GIL/interpreter locks and
 # floods false positives -- making it a fragile suppressions treadmill for little
 # gain (the vanillapdf library is TSan-tested upstream, and tests/test_threading.py
@@ -47,9 +52,13 @@ jobs:
         # CXXFLAGS/CFLAGS/LDFLAGS seed CMAKE_*_FLAGS on first configure, so both
         # the extension and the FetchContent'd vanillapdf library are instrumented.
         # (vcpkg deps use their own toolchain and stay uninstrumented -- fine.)
+        # -ftrivial-auto-var-init=pattern: ASan/UBSan don't see reads of
+        # uninitialized stack memory; filling every uninitialized local with a
+        # fixed pattern turns such a read into the same wrong value every run,
+        # so it fails a test deterministically instead of depending on the stack.
         env:
-          CFLAGS: "-fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1"
-          CXXFLAGS: "-fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -g -O1"
+          CFLAGS: "-fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -ftrivial-auto-var-init=pattern -g -O1"
+          CXXFLAGS: "-fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer -ftrivial-auto-var-init=pattern -g -O1"
           LDFLAGS: "-fsanitize=address,undefined"
         run: pip install -e .[test] -v
 
@@ -64,3 +73,48 @@ jobs:
         run: |
           preload="$(gcc -print-file-name=libasan.so) $(gcc -print-file-name=libubsan.so)"
           LD_PRELOAD="$preload" python -m pytest tests -q
+
+  valgrind:
+    name: Valgrind memcheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        id: python
+        with:
+          python-version: "3.13"
+
+      - name: Install build tools and Valgrind
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build git curl zip unzip tar pkg-config perl valgrind
+
+      - name: Build the extension
+        # The normal Release build, plus -g so memcheck reports point at
+        # source lines (CFLAGS/CXXFLAGS seed CMAKE_*_FLAGS, as in the ASan job).
+        env:
+          CFLAGS: "-g"
+          CXXFLAGS: "-g"
+        run: pip install -e .[test] -v
+
+      - name: Fetch CPython's Valgrind suppressions
+        # Suppressions for the interpreter itself, from the exact CPython
+        # version under test (it ships in the source tree, not the install).
+        env:
+          PYTHON_VERSION: ${{ steps.python.outputs.python-version }}
+        run: curl -fsSL -o valgrind-python.supp "https://raw.githubusercontent.com/python/cpython/v${PYTHON_VERSION}/Misc/valgrind-python.supp"
+
+      - name: Run the suite under memcheck
+        # PYTHONMALLOC=malloc routes every allocation through malloc so memcheck
+        # tracks it (pymalloc's arenas look like one big block). Leak checking
+        # is off, as in the ASan job: the target is uninitialized reads and
+        # invalid accesses, not CPython's intentional process-lifetime leaks.
+        env:
+          PYTHONMALLOC: malloc
+        run: |
+          valgrind --tool=memcheck --error-exitcode=1 --leak-check=no \
+            --track-origins=yes --suppressions=valgrind-python.supp \
+            python -m pytest tests -q -p no:cacheprovider
