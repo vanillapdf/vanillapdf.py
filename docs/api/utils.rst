@@ -84,9 +84,3 @@ Text string encoding
 .. autoclass:: vanillapdf.TextStringEncodingType
    :members:
    :undoc-members:
-
-Miscellaneous
--------------
-
-.. autoclass:: vanillapdf.MiscUtils
-   :members:

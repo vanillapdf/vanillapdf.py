@@ -75,7 +75,7 @@ type in subdirectories:
   `capsule_release`, `capsule_cast<T>` returning a `HandleRef<T>` that holds a
   reference for the call), `raise_last_error` + the `PdfError` exception,
   `ScopeGuard`, `py_malloc<T>`, `narrow_unsigned<T>`
-- `utils/` - buffer, errors, logging, library_info, license_info, misc_utils
+- `utils/` - buffer, errors, logging, library_info, license_info
 - `syntax/` - object (+ `object_cast<T>` helper), file, and one file per object
   type (integer_object, boolean_object, string_object, ...)
 - `semantics/` - document (and higher-level PDF constructs)

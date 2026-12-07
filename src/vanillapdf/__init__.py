@@ -44,7 +44,6 @@ from .utils.io_strategy import IOStrategyType
 from .utils.library_info import LibraryInfo
 from .utils.license_info import LicenseInfo
 from .utils.logging import Logging, LoggingSeverity
-from .utils.misc_utils import MiscUtils
 from .utils.pkcs12_key import PKCS12Key
 from .utils.signature_verifier import (
     SignatureVerificationResult,
@@ -76,7 +75,6 @@ __all__ = [
     "PdfError",
     "Errors",
     "LicenseInfo",
-    "MiscUtils",
     "TextStringEncoding",
     "TextStringEncodingType",
     "SigningKey",

@@ -72,11 +72,10 @@ reserves those for metadata corrections rather than bug fixes.
   whether an object has an entry in the file's cross-reference table, and the
   numbers it has there (`None` for a direct object).
 
-### Deprecated
-- `MiscUtils.initialize_openssl()` and `MiscUtils.cleanup_openssl()` now emit a
-  `DeprecationWarning`, following the native functions they wrap. Neither call
-  is needed: the library initializes OpenSSL on first use and releases it at
-  process exit.
+### Removed
+- `MiscUtils` (`initialize_openssl()` / `cleanup_openssl()`). The native
+  functions it wrapped are deprecated, and neither call is needed: the library
+  initializes OpenSSL on first use and releases it at process exit.
 
 ### Changed
 - Closing an object while another thread is still inside a call on it no
