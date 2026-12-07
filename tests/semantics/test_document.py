@@ -129,3 +129,44 @@ def test_open_and_create_with_strategy(plain_pdf, tmp_path, strategy):
 def test_open_with_unusable_strategy_raises(plain_pdf, strategy):
     with pytest.raises(vanillapdf.PdfError):
         vanillapdf.Document.open(plain_pdf, strategy)
+
+
+def _content_stream_bodies(path):
+    """Decoded bodies of every page content stream in the document."""
+    bodies = []
+    with vanillapdf.Document.open(str(path)) as doc:
+        pages = doc.get_catalog().get_pages()
+        for index in range(len(pages)):
+            contents = pages[index].base_object.get("Contents")
+            items = list(contents) if isinstance(contents, vanillapdf.ArrayObject) else [contents]
+            for item in items:
+                if isinstance(item, vanillapdf.IndirectReferenceObject):
+                    item = item.referenced_object
+                bodies.append(item.body)
+    return bodies
+
+
+@pytest.fixture
+def plain_content_pdf(test_pdf, tmp_path):
+    """An unencrypted copy of the test PDF, whose pages carry real content
+    streams (the plain_pdf fixture has none)."""
+    path = tmp_path / "plain-content.pdf"
+    with vanillapdf.Document.open(test_pdf) as doc:
+        doc.remove_encryption()
+        doc.save(str(path))
+    return path
+
+
+def test_save_keeps_unread_stream_bodies(plain_content_pdf, tmp_path):
+    """Saving without reading the streams first must keep their bodies: since
+    Vanilla.PDF 2.3.0 they were written empty, losing page contents, until
+    2.4.0-alpha.2."""
+    expected = _content_stream_bodies(plain_content_pdf)
+    assert expected
+    assert all(expected)
+
+    output = tmp_path / "resaved.pdf"
+    with vanillapdf.Document.open(str(plain_content_pdf)) as doc:
+        doc.save(str(output))  # no stream is read before the save
+
+    assert _content_stream_bodies(output) == expected

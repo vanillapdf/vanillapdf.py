@@ -71,3 +71,7 @@ def test_verify_signature(signed_pdf):
             with signature.verify(doc, store, settings) as result:
                 assert result.is_signature_valid is True
                 assert result.is_document_intact is True
+                # Native text buffers are not NUL-terminated (Vanilla.PDF
+                # 2.4.0-alpha.2), so the message carries no stray "\x00".
+                message = result.message
+                assert message is None or "\x00" not in message

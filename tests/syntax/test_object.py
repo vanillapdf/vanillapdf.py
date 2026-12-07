@@ -4,6 +4,8 @@ import pytest
 from vanillapdf import (
     ArrayObject,
     BooleanObject,
+    Document,
+    File,
     HexadecimalStringObject,
     IntegerObject,
     LiteralStringObject,
@@ -90,3 +92,35 @@ def test_wrong_type_accessor_raises_pdf_error():
         with pytest.raises(PdfError) as exc:
             _vanillapdf.integer_object_get_value(boolean._handle)
         assert isinstance(exc.value.error_code, int)
+
+
+def test_direct_object_is_not_indirect():
+    """An object built in memory has no cross-reference entry, so it has no
+    object or generation number."""
+    with IntegerObject.create(7) as obj:
+        assert obj.is_indirect is False
+        assert obj.object_number is None
+        assert obj.generation_number is None
+
+
+def test_indirect_object_numbers(plain_pdf):
+    """An object loaded through the cross-reference table reports the numbers
+    it was looked up by."""
+    with File.open(plain_pdf) as file:
+        file.initialize()
+        with file.get_indirect_object(1, 0) as obj:
+            assert obj.is_indirect is True
+            assert obj.object_number == 1
+            assert obj.generation_number == 0
+
+
+def test_page_base_object_is_indirect(plain_pdf):
+    """Page dictionaries are always indirect; the page's numbers resolve back
+    to the same object through the file."""
+    with Document.open(plain_pdf) as doc:
+        page = doc.get_catalog().get_pages()[0]
+        with page, page.base_object as base:
+            assert base.is_indirect is True
+            assert base.object_number is not None
+            assert base.object_number > 0
+            assert base.generation_number == 0

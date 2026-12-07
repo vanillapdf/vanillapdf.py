@@ -60,6 +60,32 @@ class Object(Handle["ObjectHandle"]):
         handle = self._require_handle()
         return _vanillapdf.object_get_offset(handle)
 
+    @property
+    def is_indirect(self) -> bool:
+        """Whether the object is indirect: it has an entry in the file's
+        cross-reference table, directly or inside an object stream. A direct
+        object (one written inline as a value of another object), or one not
+        yet added to a file, is not indirect."""
+        handle = self._require_handle()
+        return _vanillapdf.object_is_indirect(handle)
+
+    @property
+    def object_number(self) -> int | None:
+        """The object number of an indirect object, or None for a direct one."""
+        handle = self._require_handle()
+        if not _vanillapdf.object_is_indirect(handle):
+            return None
+        return _vanillapdf.object_get_object_number(handle)
+
+    @property
+    def generation_number(self) -> int | None:
+        """The generation number of an indirect object, or None for a direct
+        one."""
+        handle = self._require_handle()
+        if not _vanillapdf.object_is_indirect(handle):
+            return None
+        return _vanillapdf.object_get_generation_number(handle)
+
     def to_string(self) -> bytes:
         """A human-readable representation of the object."""
         handle = self._require_handle()
