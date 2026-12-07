@@ -27,6 +27,15 @@ PyObject* object_type_name(PyObject* self, PyObject* args);
 /* object_get_offset(capsule) -> int */
 PyObject* object_get_offset(PyObject* self, PyObject* args);
 
+/* object_is_indirect(capsule) -> bool */
+PyObject* object_is_indirect(PyObject* self, PyObject* args);
+
+/* object_get_object_number(capsule) -> int (raises if not indirect) */
+PyObject* object_get_object_number(PyObject* self, PyObject* args);
+
+/* object_get_generation_number(capsule) -> int (raises if not indirect) */
+PyObject* object_get_generation_number(PyObject* self, PyObject* args);
+
 /* object_to_string(capsule) -> Buffer */
 PyObject* object_to_string(PyObject* self, PyObject* args);
 

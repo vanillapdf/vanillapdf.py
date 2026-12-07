@@ -68,6 +68,14 @@ reserves those for metadata corrections rather than bug fixes.
   `create` and `File.open` / `create`, choosing how a file on disk is read and
   written (default `FILE_STREAM`; `MEMORY` loads it whole).
 - Paths accept `os.PathLike` (e.g. `pathlib.Path`) as well as `str`.
+- `Object.is_indirect`, `Object.object_number` and `Object.generation_number`:
+  whether an object has an entry in the file's cross-reference table, and the
+  numbers it has there (`None` for a direct object).
+
+### Removed
+- `MiscUtils` (`initialize_openssl()` / `cleanup_openssl()`). The native
+  functions it wrapped are deprecated, and neither call is needed: the library
+  initializes OpenSSL on first use and releases it at process exit.
 
 ### Changed
 - Closing an object while another thread is still inside a call on it no

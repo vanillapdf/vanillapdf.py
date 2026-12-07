@@ -1,6 +1,6 @@
 import pytest
 
-from vanillapdf import IntegerObject, ObjectType
+from vanillapdf import IntegerObject, ObjectType, PdfError, RealObject, _vanillapdf
 
 
 def test_create_and_release():
@@ -31,3 +31,14 @@ def test_use_after_close_raises():
     obj.close()
     with pytest.raises(ValueError):
         _ = obj.value
+
+
+def test_integral_real_reads_as_integer():
+    with RealObject.create(2.0, 1) as real:
+        assert _vanillapdf.integer_object_get_value(real._handle) == 2
+
+
+def test_fractional_real_does_not_read_as_integer():
+    """Reading 1.5 as an integer fails instead of dropping the fraction."""
+    with RealObject.create(1.5, 1) as real, pytest.raises(PdfError):
+        _vanillapdf.integer_object_get_value(real._handle)

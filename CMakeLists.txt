@@ -92,8 +92,6 @@ Python3_add_library(_vanillapdf MODULE ${VANILLAPDF_PY_SABI_ARGS}
     src/vanillapdf_native/utils/logging.h
     src/vanillapdf_native/utils/license_info.cpp
     src/vanillapdf_native/utils/license_info.h
-    src/vanillapdf_native/utils/misc_utils.cpp
-    src/vanillapdf_native/utils/misc_utils.h
     src/vanillapdf_native/utils/text_string_encoding.cpp
     src/vanillapdf_native/utils/text_string_encoding.h
     src/vanillapdf_native/utils/signing_key.cpp

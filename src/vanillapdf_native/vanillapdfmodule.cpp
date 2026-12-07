@@ -11,7 +11,6 @@
 #include "utils/logging.h"
 #include "utils/errors.h"
 #include "utils/license_info.h"
-#include "utils/misc_utils.h"
 #include "utils/text_string_encoding.h"
 #include "utils/signing_key.h"
 #include "utils/pkcs12_key.h"
@@ -106,9 +105,6 @@ static PyMethodDef VanillapdfMethods[] = {
     {"license_info_set_license_buffer", license_info_set_license_buffer, METH_VARARGS, "Set license from a buffer"},
     {"license_info_is_valid", license_info_is_valid, METH_NOARGS, "Check whether a valid license is set"},
     {"license_info_is_temporary", license_info_is_temporary, METH_NOARGS, "Check whether the license is temporary"},
-    /* MiscUtils methods */
-    {"misc_utils_initialize_openssl", misc_utils_initialize_openssl, METH_NOARGS, "Initialize OpenSSL"},
-    {"misc_utils_cleanup_openssl", misc_utils_cleanup_openssl, METH_NOARGS, "Cleanup OpenSSL"},
     /* TextStringEncoding */
     {"text_string_encoding_detect", text_string_encoding_detect, METH_VARARGS, "Detect the encoding of a PDF text string"},
     {"text_string_encoding_pdf_doc_encoding_byte_to_unicode", text_string_encoding_pdf_doc_encoding_byte_to_unicode, METH_VARARGS, "Map a PDFDocEncoding byte to its Unicode code point"},
@@ -122,6 +118,9 @@ static PyMethodDef VanillapdfMethods[] = {
     {"object_get_object_type", object_get_object_type, METH_VARARGS, "Get object type"},
     {"object_type_name", object_type_name, METH_VARARGS, "Get printable object type name"},
     {"object_get_offset", object_get_offset, METH_VARARGS, "Get object file offset"},
+    {"object_is_indirect", object_is_indirect, METH_VARARGS, "Determine if the object is indirect"},
+    {"object_get_object_number", object_get_object_number, METH_VARARGS, "Get the object number of an indirect object"},
+    {"object_get_generation_number", object_get_generation_number, METH_VARARGS, "Get the generation number of an indirect object"},
     {"object_to_string", object_to_string, METH_VARARGS, "Get object string representation"},
     {"object_to_pdf", object_to_pdf, METH_VARARGS, "Get object PDF representation"},
     {"object_release", object_release, METH_VARARGS, "Release an Object"},

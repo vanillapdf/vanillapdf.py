@@ -77,6 +77,75 @@ PyObject* object_get_offset(PyObject* self, PyObject* args) {
     return to_python(offset);
 }
 
+PyObject* object_is_indirect(PyObject* self, PyObject* args) {
+    PyObject* capsule;
+    if (!PyArg_ParseTuple(args, "O", &capsule)) {
+        return nullptr;
+    }
+
+    auto object = capsule_cast<ObjectHandle>(capsule, OBJECT_CAPSULE);
+    if (!object) {
+        return nullptr;
+    }
+
+    boolean_type indirect = VANILLAPDF_RV_FALSE;
+    error_type err = without_gil([object = object.get(), &indirect] {
+        return Object_IsIndirect(object, &indirect);
+    });
+    if (err != VANILLAPDF_ERROR_SUCCESS) {
+        return raise_last_error(err, "Object_IsIndirect");
+    }
+
+    if (indirect == VANILLAPDF_RV_TRUE) {
+        Py_RETURN_TRUE;
+    }
+    Py_RETURN_FALSE;
+}
+
+PyObject* object_get_object_number(PyObject* self, PyObject* args) {
+    PyObject* capsule;
+    if (!PyArg_ParseTuple(args, "O", &capsule)) {
+        return nullptr;
+    }
+
+    auto object = capsule_cast<ObjectHandle>(capsule, OBJECT_CAPSULE);
+    if (!object) {
+        return nullptr;
+    }
+
+    biguint_type number = 0;
+    error_type err = without_gil([object = object.get(), &number] {
+        return Object_GetObjectNumber(object, &number);
+    });
+    if (err != VANILLAPDF_ERROR_SUCCESS) {
+        return raise_last_error(err, "Object_GetObjectNumber");
+    }
+
+    return to_python(number);
+}
+
+PyObject* object_get_generation_number(PyObject* self, PyObject* args) {
+    PyObject* capsule;
+    if (!PyArg_ParseTuple(args, "O", &capsule)) {
+        return nullptr;
+    }
+
+    auto object = capsule_cast<ObjectHandle>(capsule, OBJECT_CAPSULE);
+    if (!object) {
+        return nullptr;
+    }
+
+    ushort_type generation = 0;
+    error_type err = without_gil([object = object.get(), &generation] {
+        return Object_GetGenerationNumber(object, &generation);
+    });
+    if (err != VANILLAPDF_ERROR_SUCCESS) {
+        return raise_last_error(err, "Object_GetGenerationNumber");
+    }
+
+    return to_python(generation);
+}
+
 PyObject* object_to_string(PyObject* self, PyObject* args) {
     PyObject* capsule;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
