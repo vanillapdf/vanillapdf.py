@@ -58,7 +58,7 @@ def describe_exit(code: int) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(description=(__doc__ or "").partition("\n")[0])
     parser.add_argument("names", nargs="*", help="scenarios to run (default: all)")
     parser.add_argument("--scale", type=float, default=1.0, help="multiply every scenario's rounds")
     parser.add_argument("--timeout", type=float, default=300, help="seconds per scenario")

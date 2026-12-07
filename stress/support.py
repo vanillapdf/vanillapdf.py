@@ -29,8 +29,8 @@ class Context:
     rounds: int
     rng: random.Random
     directory: Path
-    outcomes: Counter[str] = field(default_factory=Counter)
-    _fixtures: dict[str, Any] = field(default_factory=dict)
+    outcomes: Counter[str] = field(default_factory=Counter[str])
+    _fixtures: dict[str, Path] = field(default_factory=dict[str, Path])
 
     def path(self, name: str) -> Path:
         return self.directory / name

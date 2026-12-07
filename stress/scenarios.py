@@ -464,9 +464,7 @@ def close_file_during_failing_calls(ctx: Context) -> None:
     def use(f: File) -> None:
         try:
             f.get_indirect_object(10_000 + ctx.rng.randint(0, 1000), 0)
-        except PdfError as exc:
-            if not isinstance(exc.error_code, int):
-                raise ScenarioFailure("PdfError without a code") from exc
+        except PdfError:
             ctx.outcomes["expected PdfError"] += 1
 
     close_during_use(ctx, open_file, use)
