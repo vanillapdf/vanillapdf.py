@@ -37,8 +37,8 @@ static PyObject* add_certificate(
         PyObject* args,
         error_type (CALLING_CONVENTION *adder)(TrustedCertificateStoreHandle*, const BufferHandle*),
         const char* operation) {
-    PyObject* capsule;
-    PyObject* buffer_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* buffer_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &buffer_capsule)) {
         return nullptr;
     }
@@ -75,8 +75,8 @@ PyObject* trusted_certificate_store_add_certificate_from_der(PyObject* self, PyO
 }
 
 PyObject* trusted_certificate_store_load_from_directory(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    const char* directory;
+    PyObject* capsule = nullptr;
+    const char* directory = nullptr;
     if (!PyArg_ParseTuple(args, "Os", &capsule, &directory)) {
         return nullptr;
     }
@@ -98,7 +98,7 @@ PyObject* trusted_certificate_store_load_from_directory(PyObject* self, PyObject
 }
 
 PyObject* trusted_certificate_store_load_system_defaults(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -120,7 +120,7 @@ PyObject* trusted_certificate_store_load_system_defaults(PyObject* self, PyObjec
 }
 
 PyObject* trusted_certificate_store_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -147,8 +147,8 @@ static PyObject* set_flag(
         PyObject* args,
         error_type (CALLING_CONVENTION *setter)(SignatureVerificationSettingsHandle*, boolean_type),
         const char* operation) {
-    PyObject* capsule;
-    int flag;
+    PyObject* capsule = nullptr;
+    int flag = 0;
     if (!PyArg_ParseTuple(args, "Op", &capsule, &flag)) {
         return nullptr;
     }
@@ -186,7 +186,7 @@ PyObject* signature_verification_settings_set_check_signing_time(PyObject* self,
 }
 
 PyObject* signature_verification_settings_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -207,10 +207,10 @@ static HandleRef<H> optional_handle(PyObject* obj, const char* name) {
 }
 
 PyObject* digital_signature_verify(PyObject* self, PyObject* args) {
-    PyObject* signature_capsule;
-    PyObject* document_capsule;
-    PyObject* trust_store_obj;
-    PyObject* settings_obj;
+    PyObject* signature_capsule = nullptr;
+    PyObject* document_capsule = nullptr;
+    PyObject* trust_store_obj = nullptr;
+    PyObject* settings_obj = nullptr;
     if (!PyArg_ParseTuple(args, "OOOO", &signature_capsule, &document_capsule,
                           &trust_store_obj, &settings_obj)) {
         return nullptr;
@@ -255,7 +255,7 @@ PyObject* digital_signature_verify(PyObject* self, PyObject* args) {
 }
 
 PyObject* signature_verification_result_get_status(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -282,7 +282,7 @@ static PyObject* result_boolean(
         PyObject* args,
         error_type (CALLING_CONVENTION *getter)(SignatureVerificationResultHandle*, boolean_type*),
         const char* operation) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -328,7 +328,7 @@ static PyObject* result_buffer(
         PyObject* args,
         error_type (CALLING_CONVENTION *getter)(SignatureVerificationResultHandle*, BufferHandle**),
         const char* operation) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -365,7 +365,7 @@ PyObject* signature_verification_result_get_message(PyObject* self, PyObject* ar
 }
 
 PyObject* signature_verification_result_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

@@ -23,8 +23,8 @@ static PyObject* document_capsule_from_handle(DocumentHandle* handle) {
 }
 
 PyObject* document_open(PyObject* self, PyObject* args) {
-    const char* filename;
-    int strategy;
+    const char* filename = nullptr;
+    int strategy = 0;
     if (!PyArg_ParseTuple(args, "si", &filename, &strategy)) {
         return nullptr;
     }
@@ -42,8 +42,8 @@ PyObject* document_open(PyObject* self, PyObject* args) {
 }
 
 PyObject* document_create(PyObject* self, PyObject* args) {
-    const char* filename;
-    int strategy;
+    const char* filename = nullptr;
+    int strategy = 0;
     if (!PyArg_ParseTuple(args, "si", &filename, &strategy)) {
         return nullptr;
     }
@@ -61,7 +61,7 @@ PyObject* document_create(PyObject* self, PyObject* args) {
 }
 
 PyObject* document_open_file(PyObject* self, PyObject* args) {
-    PyObject* file_capsule;
+    PyObject* file_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &file_capsule)) {
         return nullptr;
     }
@@ -83,8 +83,8 @@ PyObject* document_open_file(PyObject* self, PyObject* args) {
 }
 
 PyObject* document_save(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    const char* filename;
+    PyObject* capsule = nullptr;
+    const char* filename = nullptr;
     if (!PyArg_ParseTuple(args, "Os", &capsule, &filename)) {
         return nullptr;
     }
@@ -105,8 +105,8 @@ PyObject* document_save(PyObject* self, PyObject* args) {
 }
 
 PyObject* document_save_incremental(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    const char* filename;
+    PyObject* capsule = nullptr;
+    const char* filename = nullptr;
     if (!PyArg_ParseTuple(args, "Os", &capsule, &filename)) {
         return nullptr;
     }
@@ -127,8 +127,8 @@ PyObject* document_save_incremental(PyObject* self, PyObject* args) {
 }
 
 PyObject* document_save_file(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* file_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* file_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &file_capsule)) {
         return nullptr;
     }
@@ -154,8 +154,8 @@ PyObject* document_save_file(PyObject* self, PyObject* args) {
 }
 
 PyObject* document_save_incremental_file(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* file_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* file_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &file_capsule)) {
         return nullptr;
     }
@@ -181,7 +181,7 @@ PyObject* document_save_incremental_file(PyObject* self, PyObject* args) {
 }
 
 PyObject* document_get_catalog(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -203,7 +203,7 @@ PyObject* document_get_catalog(PyObject* self, PyObject* args) {
 }
 
 PyObject* document_get_document_info(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -228,8 +228,8 @@ PyObject* document_get_document_info(PyObject* self, PyObject* args) {
 }
 
 PyObject* document_append_document(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* source_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* source_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &source_capsule)) {
         return nullptr;
     }
@@ -255,8 +255,8 @@ PyObject* document_append_document(PyObject* self, PyObject* args) {
 }
 
 PyObject* document_add_encryption(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* settings_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* settings_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &settings_capsule)) {
         return nullptr;
     }
@@ -284,7 +284,7 @@ PyObject* document_add_encryption(PyObject* self, PyObject* args) {
 }
 
 PyObject* document_remove_encryption(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -305,9 +305,9 @@ PyObject* document_remove_encryption(PyObject* self, PyObject* args) {
 }
 
 PyObject* document_sign(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* destination_capsule;
-    PyObject* settings_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* destination_capsule = nullptr;
+    PyObject* settings_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OOO", &capsule, &destination_capsule, &settings_capsule)) {
         return nullptr;
     }
@@ -341,7 +341,7 @@ PyObject* document_sign(PyObject* self, PyObject* args) {
 }
 
 PyObject* document_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

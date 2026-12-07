@@ -19,7 +19,7 @@ static PyObject* get_coordinate(
         PyObject* args,
         error_type (CALLING_CONVENTION *getter)(RectangleHandle*, bigint_type*),
         const char* operation) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -44,8 +44,8 @@ static PyObject* set_coordinate(
         PyObject* args,
         error_type (CALLING_CONVENTION *setter)(RectangleHandle*, bigint_type),
         const char* operation) {
-    PyObject* capsule;
-    long long value;
+    PyObject* capsule = nullptr;
+    long long value = 0;
     if (!PyArg_ParseTuple(args, "OL", &capsule, &value)) {
         return nullptr;
     }
@@ -112,7 +112,7 @@ PyObject* rectangle_set_upper_right_y(PyObject* self, PyObject* args) {
 }
 
 PyObject* rectangle_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

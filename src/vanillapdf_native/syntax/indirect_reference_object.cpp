@@ -37,7 +37,7 @@ static IndirectReferenceObjectHandle* reference_from_capsule(PyObject* capsule) 
 }
 
 PyObject* indirect_reference_object_get_referenced_object_number(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -60,7 +60,7 @@ PyObject* indirect_reference_object_get_referenced_object_number(PyObject* self,
 }
 
 PyObject* indirect_reference_object_get_referenced_generation_number(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -83,7 +83,7 @@ PyObject* indirect_reference_object_get_referenced_generation_number(PyObject* s
 }
 
 PyObject* indirect_reference_object_get_referenced_object(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -106,8 +106,8 @@ PyObject* indirect_reference_object_get_referenced_object(PyObject* self, PyObje
 }
 
 PyObject* indirect_reference_object_set_object_number(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    long long number_value;
+    PyObject* capsule = nullptr;
+    long long number_value = 0;
     if (!PyArg_ParseTuple(args, "OL", &capsule, &number_value)) {
         return nullptr;
     }
@@ -136,8 +136,8 @@ PyObject* indirect_reference_object_set_object_number(PyObject* self, PyObject* 
 }
 
 PyObject* indirect_reference_object_set_generation_number(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    int generation_value;
+    PyObject* capsule = nullptr;
+    int generation_value = 0;
     if (!PyArg_ParseTuple(args, "Oi", &capsule, &generation_value)) {
         return nullptr;
     }
@@ -164,8 +164,8 @@ PyObject* indirect_reference_object_set_generation_number(PyObject* self, PyObje
 }
 
 PyObject* indirect_reference_object_set_referenced_object(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* value_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* value_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &value_capsule)) {
         return nullptr;
     }

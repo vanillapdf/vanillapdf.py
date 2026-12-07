@@ -21,7 +21,7 @@ PyObject* page_object_capsule_from_handle(PageObjectHandle* handle) {
 }
 
 PyObject* page_object_create_from_document(PyObject* self, PyObject* args) {
-    PyObject* document_capsule;
+    PyObject* document_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &document_capsule)) {
         return nullptr;
     }
@@ -43,7 +43,7 @@ PyObject* page_object_create_from_document(PyObject* self, PyObject* args) {
 }
 
 PyObject* page_object_get_media_box(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -65,8 +65,8 @@ PyObject* page_object_get_media_box(PyObject* self, PyObject* args) {
 }
 
 PyObject* page_object_set_media_box(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* rectangle_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* rectangle_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &rectangle_capsule)) {
         return nullptr;
     }
@@ -92,7 +92,7 @@ PyObject* page_object_set_media_box(PyObject* self, PyObject* args) {
 }
 
 PyObject* page_object_get_base_object(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -123,7 +123,7 @@ PyObject* page_object_get_base_object(PyObject* self, PyObject* args) {
 }
 
 PyObject* page_object_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

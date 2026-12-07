@@ -18,7 +18,7 @@ PyObject* catalog_capsule_from_handle(CatalogHandle* handle) {
 }
 
 PyObject* catalog_get_pages(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -40,7 +40,7 @@ PyObject* catalog_get_pages(PyObject* self, PyObject* args) {
 }
 
 PyObject* catalog_get_acro_form(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -65,7 +65,7 @@ PyObject* catalog_get_acro_form(PyObject* self, PyObject* args) {
 }
 
 PyObject* catalog_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

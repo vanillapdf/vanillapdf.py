@@ -18,8 +18,8 @@ static PyObject* pkcs12_key_capsule_from_handle(PKCS12KeyHandle* handle) {
 }
 
 PyObject* pkcs12_key_create_from_file(PyObject* self, PyObject* args) {
-    const char* path;
-    const char* password;
+    const char* path = nullptr;
+    const char* password = nullptr;
     if (!PyArg_ParseTuple(args, "ss", &path, &password)) {
         return nullptr;
     }
@@ -36,8 +36,8 @@ PyObject* pkcs12_key_create_from_file(PyObject* self, PyObject* args) {
 }
 
 PyObject* pkcs12_key_create_from_buffer(PyObject* self, PyObject* args) {
-    PyObject* buffer_capsule;
-    const char* password;
+    PyObject* buffer_capsule = nullptr;
+    const char* password = nullptr;
     if (!PyArg_ParseTuple(args, "Os", &buffer_capsule, &password)) {
         return nullptr;
     }
@@ -59,7 +59,7 @@ PyObject* pkcs12_key_create_from_buffer(PyObject* self, PyObject* args) {
 }
 
 PyObject* pkcs12_key_to_signing_key(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -81,7 +81,7 @@ PyObject* pkcs12_key_to_signing_key(PyObject* self, PyObject* args) {
 }
 
 PyObject* pkcs12_key_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

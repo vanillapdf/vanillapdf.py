@@ -30,6 +30,16 @@ VanillaPDF **C API** only.
   `const char*` to it. For `void*` returns, prefer `py_malloc<T>`; a bare
   `static_cast` on its own line is fine where that doesn't apply.
 
+### Initialization
+- **Initialize every local variable at its declaration**: pointers and handles
+  to `nullptr`, numbers to `0`, enums to `{}`. That includes out-params passed
+  to the library and `PyArg_ParseTuple` targets. Neither is read before it is
+  written today, but that holds only as long as every path through the callee
+  writes it; an initialized variable stays correct when that changes, and
+  reads as a deterministic value instead of stack garbage when it doesn't.
+- clang-tidy `cppcoreguidelines-init-variables` enforces this (`.clang-tidy`,
+  run in CI by `clang-tidy.yml`).
+
 ### Error handling
 - Every function returns `error_type`. Give **each call its own `error_type`
   variable** — do not reuse one across calls, so a later check can't read an

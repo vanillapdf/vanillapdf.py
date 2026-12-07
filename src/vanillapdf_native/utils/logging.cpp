@@ -9,7 +9,7 @@
 #include "common.h"
 
 PyObject* logging_get_severity(PyObject* self, PyObject* args) {
-    LoggingSeverity severity;
+    LoggingSeverity severity = {};
     error_type err = without_gil([&severity] {
         return Logging_GetSeverity(&severity);
     });
@@ -20,7 +20,7 @@ PyObject* logging_get_severity(PyObject* self, PyObject* args) {
 }
 
 PyObject* logging_set_severity(PyObject* self, PyObject* args) {
-    int severity;
+    int severity = 0;
     if (!PyArg_ParseTuple(args, "i", &severity)) {
         return nullptr;
     }
@@ -37,7 +37,7 @@ PyObject* logging_set_severity(PyObject* self, PyObject* args) {
 }
 
 PyObject* logging_set_pattern(PyObject* self, PyObject* args) {
-    const char* pattern;
+    const char* pattern = nullptr;
     if (!PyArg_ParseTuple(args, "s", &pattern)) {
         return nullptr;
     }
@@ -64,9 +64,9 @@ PyObject* logging_shutdown(PyObject* self, PyObject* args) {
 }
 
 PyObject* logging_set_rotating_file(PyObject* self, PyObject* args) {
-    const char* filename;
-    int max_file_size;
-    int max_files;
+    const char* filename = nullptr;
+    int max_file_size = 0;
+    int max_files = 0;
     if (!PyArg_ParseTuple(args, "sii", &filename, &max_file_size, &max_files)) {
         return nullptr;
     }

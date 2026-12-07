@@ -27,7 +27,7 @@ static PyObject* signature_field_capsule_from_handle(SignatureFieldHandle* handl
 }
 
 PyObject* field_collection_get_size(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -50,8 +50,8 @@ PyObject* field_collection_get_size(PyObject* self, PyObject* args) {
 }
 
 PyObject* field_collection_at(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    Py_ssize_t index;
+    PyObject* capsule = nullptr;
+    Py_ssize_t index = 0;
     if (!PyArg_ParseTuple(args, "On", &capsule, &index)) {
         return nullptr;
     }
@@ -79,7 +79,7 @@ PyObject* field_collection_at(PyObject* self, PyObject* args) {
 }
 
 PyObject* field_collection_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -88,7 +88,7 @@ PyObject* field_collection_release(PyObject* self, PyObject* args) {
 }
 
 PyObject* field_get_type(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -110,7 +110,7 @@ PyObject* field_get_type(PyObject* self, PyObject* args) {
 }
 
 PyObject* field_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -119,7 +119,7 @@ PyObject* field_release(PyObject* self, PyObject* args) {
 }
 
 PyObject* signature_field_from_field(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -141,7 +141,7 @@ PyObject* signature_field_from_field(PyObject* self, PyObject* args) {
 }
 
 PyObject* signature_field_get_value(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -164,7 +164,7 @@ PyObject* signature_field_get_value(PyObject* self, PyObject* args) {
 }
 
 PyObject* signature_field_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

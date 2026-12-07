@@ -11,7 +11,7 @@
 #include "common.h"
 
 PyObject* boolean_object_create(PyObject* self, PyObject* args) {
-    int value;
+    int value = 0;
     if (!PyArg_ParseTuple(args, "p", &value)) {
         return nullptr;
     }
@@ -45,7 +45,7 @@ PyObject* boolean_object_create(PyObject* self, PyObject* args) {
 }
 
 PyObject* boolean_object_get_value(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -72,8 +72,8 @@ PyObject* boolean_object_get_value(PyObject* self, PyObject* args) {
 }
 
 PyObject* boolean_object_set_value(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    int value;
+    PyObject* capsule = nullptr;
+    int value = 0;
     if (!PyArg_ParseTuple(args, "Op", &capsule, &value)) {
         return nullptr;
     }

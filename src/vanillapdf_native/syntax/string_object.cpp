@@ -15,7 +15,7 @@
 /* ---- String (base) ------------------------------------------------------ */
 
 PyObject* string_object_get_string_type(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -39,7 +39,7 @@ PyObject* string_object_get_string_type(PyObject* self, PyObject* args) {
 }
 
 PyObject* string_object_get_value(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -63,8 +63,8 @@ PyObject* string_object_get_value(PyObject* self, PyObject* args) {
 }
 
 PyObject* string_object_set_value(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* buffer_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* buffer_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &buffer_capsule)) {
         return nullptr;
     }
@@ -94,7 +94,7 @@ PyObject* string_object_set_value(PyObject* self, PyObject* args) {
 /* ---- Literal / Hexadecimal string constructors -------------------------- */
 
 PyObject* literal_string_object_create_from_decoded_string(PyObject* self, PyObject* args) {
-    const char* value;
+    const char* value = nullptr;
     if (!PyArg_ParseTuple(args, "s", &value)) {
         return nullptr;
     }
@@ -129,7 +129,7 @@ PyObject* literal_string_object_create_from_decoded_string(PyObject* self, PyObj
 }
 
 PyObject* hexadecimal_string_object_create_from_decoded_string(PyObject* self, PyObject* args) {
-    const char* value;
+    const char* value = nullptr;
     if (!PyArg_ParseTuple(args, "s", &value)) {
         return nullptr;
     }

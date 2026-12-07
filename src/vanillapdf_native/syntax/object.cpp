@@ -16,7 +16,7 @@ PyObject* object_capsule_from_handle(ObjectHandle* handle) {
 }
 
 PyObject* object_get_object_type(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -38,7 +38,7 @@ PyObject* object_get_object_type(PyObject* self, PyObject* args) {
 }
 
 PyObject* object_type_name(PyObject* self, PyObject* args) {
-    int type_value;
+    int type_value = 0;
     if (!PyArg_ParseTuple(args, "i", &type_value)) {
         return nullptr;
     }
@@ -56,7 +56,7 @@ PyObject* object_type_name(PyObject* self, PyObject* args) {
 }
 
 PyObject* object_get_offset(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -78,7 +78,7 @@ PyObject* object_get_offset(PyObject* self, PyObject* args) {
 }
 
 PyObject* object_is_indirect(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -103,7 +103,7 @@ PyObject* object_is_indirect(PyObject* self, PyObject* args) {
 }
 
 PyObject* object_get_object_number(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -125,7 +125,7 @@ PyObject* object_get_object_number(PyObject* self, PyObject* args) {
 }
 
 PyObject* object_get_generation_number(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -147,7 +147,7 @@ PyObject* object_get_generation_number(PyObject* self, PyObject* args) {
 }
 
 PyObject* object_to_string(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -169,7 +169,7 @@ PyObject* object_to_string(PyObject* self, PyObject* args) {
 }
 
 PyObject* object_to_pdf(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -191,7 +191,7 @@ PyObject* object_to_pdf(PyObject* self, PyObject* args) {
 }
 
 PyObject* object_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

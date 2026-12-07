@@ -17,7 +17,7 @@ PyObject* page_tree_capsule_from_handle(PageTreeHandle* handle) {
 }
 
 PyObject* page_tree_get_page_count(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -39,8 +39,8 @@ PyObject* page_tree_get_page_count(PyObject* self, PyObject* args) {
 }
 
 PyObject* page_tree_get_page(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    Py_ssize_t index;
+    PyObject* capsule = nullptr;
+    Py_ssize_t index = 0;
     if (!PyArg_ParseTuple(args, "On", &capsule, &index)) {
         return nullptr;
     }
@@ -67,9 +67,9 @@ PyObject* page_tree_get_page(PyObject* self, PyObject* args) {
 }
 
 PyObject* page_tree_insert_page(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    Py_ssize_t index;
-    PyObject* page_capsule;
+    PyObject* capsule = nullptr;
+    Py_ssize_t index = 0;
+    PyObject* page_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OnO", &capsule, &index, &page_capsule)) {
         return nullptr;
     }
@@ -100,8 +100,8 @@ PyObject* page_tree_insert_page(PyObject* self, PyObject* args) {
 }
 
 PyObject* page_tree_append_page(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* page_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* page_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &page_capsule)) {
         return nullptr;
     }
@@ -127,8 +127,8 @@ PyObject* page_tree_append_page(PyObject* self, PyObject* args) {
 }
 
 PyObject* page_tree_remove_page(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    Py_ssize_t index;
+    PyObject* capsule = nullptr;
+    Py_ssize_t index = 0;
     if (!PyArg_ParseTuple(args, "On", &capsule, &index)) {
         return nullptr;
     }
@@ -154,7 +154,7 @@ PyObject* page_tree_remove_page(PyObject* self, PyObject* args) {
 }
 
 PyObject* page_tree_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

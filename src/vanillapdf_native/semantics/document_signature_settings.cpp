@@ -29,7 +29,7 @@ PyObject* document_signature_settings_create(PyObject* self, PyObject* args) {
 }
 
 PyObject* document_signature_settings_get_digest(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -52,8 +52,8 @@ PyObject* document_signature_settings_get_digest(PyObject* self, PyObject* args)
 }
 
 PyObject* document_signature_settings_set_digest(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    int digest;
+    PyObject* capsule = nullptr;
+    int digest = 0;
     if (!PyArg_ParseTuple(args, "Oi", &capsule, &digest)) {
         return nullptr;
     }
@@ -76,8 +76,8 @@ PyObject* document_signature_settings_set_digest(PyObject* self, PyObject* args)
 }
 
 PyObject* document_signature_settings_set_signing_key(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* signing_key_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* signing_key_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &signing_key_capsule)) {
         return nullptr;
     }
@@ -105,7 +105,7 @@ PyObject* document_signature_settings_set_signing_key(PyObject* self, PyObject* 
 }
 
 PyObject* document_signature_settings_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

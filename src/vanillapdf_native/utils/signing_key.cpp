@@ -15,7 +15,7 @@ PyObject* signing_key_capsule_from_handle(SigningKeyHandle* handle) {
 }
 
 PyObject* signing_key_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

@@ -28,7 +28,7 @@ PyObject* document_encryption_settings_create(PyObject* self, PyObject* args) {
 }
 
 PyObject* document_encryption_settings_get_algorithm(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -51,8 +51,8 @@ PyObject* document_encryption_settings_get_algorithm(PyObject* self, PyObject* a
 }
 
 PyObject* document_encryption_settings_set_algorithm(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    int algorithm;
+    PyObject* capsule = nullptr;
+    int algorithm = 0;
     if (!PyArg_ParseTuple(args, "Oi", &capsule, &algorithm)) {
         return nullptr;
     }
@@ -75,7 +75,7 @@ PyObject* document_encryption_settings_set_algorithm(PyObject* self, PyObject* a
 }
 
 PyObject* document_encryption_settings_get_key_length(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -98,8 +98,8 @@ PyObject* document_encryption_settings_get_key_length(PyObject* self, PyObject* 
 }
 
 PyObject* document_encryption_settings_set_key_length(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    int key_length;
+    PyObject* capsule = nullptr;
+    int key_length = 0;
     if (!PyArg_ParseTuple(args, "Oi", &capsule, &key_length)) {
         return nullptr;
     }
@@ -121,7 +121,7 @@ PyObject* document_encryption_settings_set_key_length(PyObject* self, PyObject* 
 }
 
 PyObject* document_encryption_settings_get_user_access_permissions(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -144,8 +144,8 @@ PyObject* document_encryption_settings_get_user_access_permissions(PyObject* sel
 }
 
 PyObject* document_encryption_settings_set_user_access_permissions(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    int permissions;
+    PyObject* capsule = nullptr;
+    int permissions = 0;
     if (!PyArg_ParseTuple(args, "Oi", &capsule, &permissions)) {
         return nullptr;
     }
@@ -172,8 +172,8 @@ static PyObject* set_password(
         PyObject* args,
         error_type (CALLING_CONVENTION *setter)(DocumentEncryptionSettingsHandle*, BufferHandle*),
         const char* operation) {
-    PyObject* capsule;
-    PyObject* buffer_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* buffer_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &buffer_capsule)) {
         return nullptr;
     }
@@ -212,7 +212,7 @@ PyObject* document_encryption_settings_set_owner_password(PyObject* self, PyObje
 }
 
 PyObject* document_encryption_settings_release(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }

@@ -35,7 +35,7 @@ PyObject* stream_object_create(PyObject* self, PyObject* args) {
 }
 
 PyObject* stream_object_get_header(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -68,8 +68,8 @@ PyObject* stream_object_get_header(PyObject* self, PyObject* args) {
 }
 
 PyObject* stream_object_set_header(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* header_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* header_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &header_capsule)) {
         return nullptr;
     }
@@ -99,7 +99,7 @@ PyObject* stream_object_set_header(PyObject* self, PyObject* args) {
 }
 
 PyObject* stream_object_get_body(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -123,7 +123,7 @@ PyObject* stream_object_get_body(PyObject* self, PyObject* args) {
 }
 
 PyObject* stream_object_get_body_raw(PyObject* self, PyObject* args) {
-    PyObject* capsule;
+    PyObject* capsule = nullptr;
     if (!PyArg_ParseTuple(args, "O", &capsule)) {
         return nullptr;
     }
@@ -147,8 +147,8 @@ PyObject* stream_object_get_body_raw(PyObject* self, PyObject* args) {
 }
 
 PyObject* stream_object_set_body(PyObject* self, PyObject* args) {
-    PyObject* capsule;
-    PyObject* buffer_capsule;
+    PyObject* capsule = nullptr;
+    PyObject* buffer_capsule = nullptr;
     if (!PyArg_ParseTuple(args, "OO", &capsule, &buffer_capsule)) {
         return nullptr;
     }
