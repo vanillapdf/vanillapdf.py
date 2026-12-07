@@ -91,12 +91,12 @@ def test_open_bytes_rejects_non_pdf():
 
 def test_open_bytes_requires_bytes(test_pdf):
     with pytest.raises(TypeError):
-        vanillapdf.Document.open_bytes(test_pdf)  # type: ignore[arg-type]
+        vanillapdf.Document.open_bytes(test_pdf)
 
 
 def test_open_stream_requires_binary_mode(test_pdf):
     with open(test_pdf, encoding="latin-1") as text, pytest.raises(TypeError):
-        vanillapdf.Document.open_stream(text)  # type: ignore[arg-type]
+        vanillapdf.Document.open_stream(text)
 
 
 @pytest.mark.parametrize("strategy", [
