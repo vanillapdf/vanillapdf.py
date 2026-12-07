@@ -58,5 +58,11 @@ class Logging:
 
     @staticmethod
     def shutdown() -> None:
-        """Gracefully shutdown the logging system."""
+        """Flush and release the current native log sink.
+
+        Closes the file opened by :meth:`set_rotating_file`, so it can be moved
+        or deleted. Native logs are discarded afterwards, and the library stays
+        fully usable. To log to a different file, call :meth:`shutdown` before
+        calling :meth:`set_rotating_file` again.
+        """
         _vanillapdf.logging_shutdown()

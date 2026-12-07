@@ -22,8 +22,20 @@ reserves those for metadata corrections rather than bug fixes.
 ## [Unreleased]
 
 ### Native library
-- Wraps Vanilla.PDF `v2.4.0-alpha.1` (previously pinned to `v2.3.0-rc.2`), the
-  first 2.4.0 pre-release. It hardens parsing of malformed files (decoded image
+- Wraps Vanilla.PDF `v2.4.0-alpha.2` (previously pinned to `v2.3.0-rc.2`).
+  It fixes saving a document whose streams were never read: since `2.3.0`
+  their bodies were written empty, which lost page contents, fonts and images.
+  An index or page number out of range now fails with the new `OUT_OF_RANGE`
+  error code (previously `GENERAL`, `PARAMETER_VALUE`, `OBJECT_MISSING` or
+  `CRYPTO`), so `PdfError.error_code` changes for those failures. Reading a
+  non-integral real as an integer now raises instead of truncating `1.5` to `1`.
+  `SignatureVerificationResult.message` no longer ends with a stray `"\x00"`,
+  because native text buffers are no longer NUL-terminated. Calls that log after
+  `Logging.shutdown()` no longer crash. The release also fixes a use-after-free
+  in cross-reference repair, makes safe arithmetic check for overflow, and
+  removes two lock-order deadlocks and a shared-name-constant race when several
+  threads load from one file.
+- Through `v2.4.0-alpha.1`, the first 2.4.0 pre-release, it also hardens parsing of malformed files (decoded image
   size capped at 1 GiB, PNG predictor geometry validated, cyclic object stream
   initialization broken instead of recursing) and fixes two more thread-safety
   issues (weak references reviving an object being destroyed, `PageTree`
