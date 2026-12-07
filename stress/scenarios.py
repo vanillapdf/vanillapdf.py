@@ -93,8 +93,7 @@ def close_file_during_object_reads(ctx: Context) -> None:
     close_during_use(ctx, open_file, use, allowed=(ValueError, PdfError))
 
 
-# Disabled until a vanillapdf release has #495 (weak-reference race; on main, not v2.3.0).
-# @scenario(rounds=200)
+@scenario(rounds=200)
 def close_document_during_page_traversal(ctx: Context) -> None:
     path = ctx.pdf(LARGE)
 
@@ -141,8 +140,7 @@ def close_one_of_two_catalogs(ctx: Context) -> None:
     close_during_use(ctx, open_catalogs, use, close, allowed=(ValueError, PdfError))
 
 
-# Disabled until a vanillapdf release has #495 (weak-reference race; on main, not v2.3.0).
-# @scenario(rounds=300)
+@scenario(rounds=300)
 def close_parent_while_children_are_used(ctx: Context) -> None:
     """Objects taken from a File own their own references; closing the File
     under them must leave them usable or fail cleanly."""
@@ -259,7 +257,7 @@ def shared_document_reads(ctx: Context) -> None:
             run_threads(worker_count(), read)
 
 
-# Disabled: native dictionary iteration does not take the dictionary lock (issue not filed yet).
+# Disabled until vanillapdf #610 (dictionary iteration does not take the dictionary lock).
 # @scenario(rounds=20)
 def concurrent_dictionary_mutation(ctx: Context) -> None:
     """Writers insert and remove their own keys while readers iterate; every
@@ -302,7 +300,7 @@ def concurrent_array_appends(ctx: Context) -> None:
             raise ScenarioFailure(f"{len(array)} items, expected {threads * 300}")
 
 
-# Disabled until vanillapdf #529 (PageTree mutators are not atomic; concurrent appends crash).
+# Disabled until vanillapdf #609 (concurrent object creation duplicates object numbers).
 # @scenario(rounds=10)
 def concurrent_page_appends(ctx: Context) -> None:
     path = ctx.pdf(10)
@@ -424,7 +422,7 @@ def shutdown_with_threads_in_native_calls(ctx: Context) -> None:
 
 # ---- shared helpers and error paths ----------------------------------------
 
-# Disabled: a native signing key holds the state of one signature (issue not filed yet).
+# Disabled until vanillapdf #611 (a signing key can sign only one document at a time).
 # @scenario(rounds=3)
 def shared_signing_key(ctx: Context) -> None:
     """One key and one settings object sign on many threads at once."""
