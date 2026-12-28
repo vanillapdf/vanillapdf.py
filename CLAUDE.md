@@ -189,6 +189,12 @@ python scripts/generate_native_stub.py --check     # verify it is in sync
 See [`docs/STYLE.md`](docs/STYLE.md) for the `Handle[H]` / `_handle_of` typing
 conventions in the wrappers.
 
+**Never silence the type checker** — no `# type: ignore`, no `# pyright:
+ignore`, no `cast()` to get around an error, anywhere in the repo (library,
+tests, scripts, `stress/`). Suppressing is a hack that hides the real problem.
+Fix the type instead: annotate with the actual type (e.g. `Catalog`, not
+`object`), narrow it, or restructure the code so the checker can follow it.
+
 ## CI/CD
 
 - **sanity-check.yml** - Runs on push/PR to main; builds and tests on Ubuntu, Windows, macOS
